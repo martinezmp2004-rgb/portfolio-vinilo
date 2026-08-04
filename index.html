@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mike — Portfolio</title>
+  <meta name="description" content="Portfolio interactivo — un EP de 5 proyectos, navegado como un disco de vinilo." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="logo">Mike</h1>
+    <p class="tagline">Un EP de cinco proyectos</p>
+  </header>
+
+  <main>
+    <section class="turntable" aria-label="Selector de proyectos">
+      <!-- El disco: en producción será el SVG/PNG diseñado en Illustrator -->
+      <div class="disc" id="disc">
+        <div class="disc-label">EP</div>
+      </div>
+
+      <!-- El brazo/aguja: arrastrable, se ancla a uno de los 5 surcos -->
+      <div class="tonearm" id="tonearm">
+        <div class="needle" id="needle"></div>
+      </div>
+
+      <!-- Marcadores de los 5 surcos (proyectos). Sustituir data-title al definir contenido real -->
+      <ol class="grooves" id="grooves">
+        <li class="groove" data-index="0" data-title="Proyecto 1 — Pendiente de definir"></li>
+        <li class="groove" data-index="1" data-title="Proyecto 2 — Pendiente de definir"></li>
+        <li class="groove" data-index="2" data-title="Proyecto 3 — Pendiente de definir"></li>
+        <li class="groove" data-index="3" data-title="Proyecto 4 — Pendiente de definir"></li>
+        <li class="groove" data-index="4" data-title="Logotipos animados — motion"></li>
+      </ol>
+    </section>
+
+    <section class="now-playing" id="now-playing" aria-live="polite">
+      <p class="placeholder-text">Arrastra la aguja hasta un surco para ver el proyecto.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Mike</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

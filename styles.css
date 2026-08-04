@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Portfolio — estructura base
+   Los valores de color/tipografía son placeholders temporales.
+   Se sustituirán cuando definamos el sistema visual desde Figma.
+   ========================================================================== */
+
+:root {
+  --bg: #111111;
+  --fg: #f2f2f2;
+  --accent: #d4a373;
+  --disc-size: min(60vw, 480px);
+  --transition-fast: 200ms ease;
+  --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif; /* placeholder — pendiente de tipografía definitiva */
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* -------------------- Plato / disco -------------------- */
+
+.turntable {
+  position: relative;
+  width: var(--disc-size);
+  height: var(--disc-size);
+}
+
+.disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2a2a 0%, #060606 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-slow);
+}
+
+.disc-label {
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #111;
+}
+
+/* Surcos: por ahora son zonas invisibles superpuestas al disco.
+   Cuando tengamos el diseño final decidiremos si se dibujan visualmente. */
+.grooves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.groove {
+  position: absolute;
+  inset: 0;
+}
+
+/* -------------------- Brazo / aguja -------------------- */
+
+.tonearm {
+  position: absolute;
+  top: -10%;
+  right: -15%;
+  width: 8px;
+  height: 40%;
+  background: #888;
+  transform-origin: top center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tonearm:active {
+  cursor: grabbing;
+}
+
+.needle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 4px;
+  height: 12px;
+  background: var(--accent);
+}
+
+/* -------------------- Now playing -------------------- */
+
+.now-playing {
+  min-height: 3rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.placeholder-text {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.site-footer {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+/* -------------------- Accesibilidad -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .tonearm {
+    transition: none;
+  }
+}
