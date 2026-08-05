@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="VINILO" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570.26 370.08">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #776868;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        fill: #6eba90;
+      }
+    </style>
+  </defs>
+  <ellipse cx="285.13" cy="185.26" rx="175.57" ry="291.12" transform="translate(33.53 413.99) rotate(-75.29)"/>
+  <ellipse class="cls-1" cx="285.13" cy="185.26" rx="161.17" ry="267.24" transform="translate(33.53 413.99) rotate(-75.29)"/>
+  <ellipse class="cls-1" cx="285.13" cy="185.26" rx="144.4" ry="239.44" transform="translate(33.53 413.99) rotate(-75.29)"/>
+  <ellipse class="cls-1" cx="285.13" cy="185.26" rx="125.27" ry="207.72" transform="translate(33.53 413.99) rotate(-75.29)"/>
+  <ellipse class="cls-1" cx="285.13" cy="185.26" rx="105.94" ry="175.66" transform="translate(33.53 413.99) rotate(-75.29)"/>
+  <ellipse class="cls-1" cx="285.13" cy="185.26" rx="85.63" ry="141.99" transform="translate(33.53 413.99) rotate(-75.29)"/>
+  <ellipse class="cls-2" cx="285.13" cy="181.81" rx="53.97" ry="107.55" transform="translate(36.86 411.42) rotate(-75.29)"/>
+  <ellipse cx="285.13" cy="181.81" rx="11.74" ry="23.39" transform="translate(36.86 411.42) rotate(-75.29)"/>
+</svg>

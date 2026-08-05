@@ -15,24 +15,44 @@
   </header>
 
   <main>
-    <section class="turntable" aria-label="Selector de proyectos">
-      <div class="disc" id="disc">
-        <img src="assets/svg/disco.svg" alt="" class="disc-artwork" draggable="false" />
+    <section class="turntable-stage" aria-label="Selector de proyectos">
+
+      <!-- Personaje: cabeza + ojos/párpados. El vinilo hace de "gorro" (ver .turntable más abajo) -->
+      <div class="character" id="character" data-state="idle">
+        <img src="assets/svg/_CABEZA.svg" alt="" class="char-layer char-head" draggable="false" />
+
+        <div class="char-eyes" id="char-eyes">
+          <img src="assets/svg/_OJOS%20ABIERTOS.svg" alt="" class="eyes-open-base" draggable="false" />
+          <img src="assets/svg/_OJO%20IZUIEROD.svg" alt="" class="eye" id="eye-left" draggable="false" />
+          <img src="assets/svg/_OJO%20DERECHO.svg" alt="" class="eye" id="eye-right" draggable="false" />
+          <img src="assets/svg/_P%C3%81RPADOS.svg" alt="" class="eyelids" id="eyelids" draggable="false" />
+        </div>
+
+        <img src="assets/svg/_BOCA%20CERRADA-06.svg" alt="" class="char-layer char-mouth" id="mouth" draggable="false" />
+        <!-- HOOK: boca-abierta.svg (archivo actual: "_BOCA CERRADA-07.svg", mal nombrado — es la boca abierta)
+             y el bocadillo con el nombre del proyecto se integran en una iteración posterior -->
       </div>
 
-      <!-- El brazo/aguja: arrastrable, se ancla a uno de los 5 surcos -->
-      <div class="tonearm" id="tonearm">
-        <div class="needle" id="needle"></div>
-      </div>
+      <div class="turntable" id="turntable">
+        <div class="disc" id="disc">
+          <img src="assets/svg/_VINILO.svg" alt="" class="disc-artwork" id="disc-artwork" draggable="false" />
+        </div>
 
-      <!-- Marcadores de los 5 surcos (proyectos). Sustituir data-title al definir contenido real -->
-      <ol class="grooves" id="grooves">
-        <li class="groove" data-index="0" data-title="Proyecto 1 — Pendiente de definir"></li>
-        <li class="groove" data-index="1" data-title="Proyecto 2 — Pendiente de definir"></li>
-        <li class="groove" data-index="2" data-title="Proyecto 3 — Pendiente de definir"></li>
-        <li class="groove" data-index="3" data-title="Proyecto 4 — Pendiente de definir"></li>
-        <li class="groove" data-index="4" data-title="Logotipos animados — motion"></li>
-      </ol>
+        <!-- El brazo/aguja: arrastrable, se ancla a uno de los 5 surcos -->
+        <div class="tonearm" id="tonearm">
+          <div class="needle" id="needle"></div>
+        </div>
+        <!-- HOOK: swap a _AGUJA ARRUGADA.svg / _AGUJA EXTENDIDA.svg según el surco se integra después -->
+
+        <!-- Marcadores de los 5 surcos (proyectos). Sustituir data-title al definir contenido real -->
+        <ol class="grooves" id="grooves">
+          <li class="groove" data-index="0" data-title="Proyecto 1 — Pendiente de definir"></li>
+          <li class="groove" data-index="1" data-title="Proyecto 2 — Pendiente de definir"></li>
+          <li class="groove" data-index="2" data-title="Proyecto 3 — Pendiente de definir"></li>
+          <li class="groove" data-index="3" data-title="Proyecto 4 — Pendiente de definir"></li>
+          <li class="groove" data-index="4" data-title="Logotipos animados — motion"></li>
+        </ol>
+      </div>
     </section>
 
     <section class="now-playing" id="now-playing" aria-live="polite">

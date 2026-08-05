@@ -10,11 +10,49 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const tonearm = document.getElementById("tonearm");
 const grooves = Array.from(document.querySelectorAll(".groove"));
 const nowPlaying = document.getElementById("now-playing");
+const character = document.getElementById("character");
+const eyeLeft = document.getElementById("eye-left");
+const eyeRight = document.getElementById("eye-right");
 
 const TOTAL_GROOVES = grooves.length;
 const MAX_ROTATION = 25; // grados — rango de movimiento del brazo, ajustar con el diseño final
+const LOOK_RANGE_PX = 4; // rango máximo de movimiento del iris dentro del hueco del ojo
 
 let isDragging = false;
+
+// ==========================================================================
+// Personaje: párpados, seguimiento de la mirada y giro del vinilo.
+// Por ahora solo hay dos estados ("idle" / "held"); la boca y el swap de
+// aguja arrugada/extendida se añaden en una iteración posterior.
+// ==========================================================================
+
+function setCharacterState(state) {
+  character.dataset.state = state;
+}
+
+function setLook(el, clientX, clientY) {
+  const rect = el.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+  const dx = clientX - originX;
+  const dy = clientY - originY;
+  const dist = Math.hypot(dx, dy) || 1;
+  const clamped = Math.min(dist, LOOK_RANGE_PX);
+  el.style.setProperty("--look-x", `${(dx / dist) * clamped}px`);
+  el.style.setProperty("--look-y", `${(dy / dist) * clamped}px`);
+}
+
+function updateEyeTracking(clientX, clientY) {
+  setLook(eyeLeft, clientX, clientY);
+  setLook(eyeRight, clientX, clientY);
+}
+
+function resetEyeTracking() {
+  [eyeLeft, eyeRight].forEach((el) => {
+    el.style.setProperty("--look-x", "0px");
+    el.style.setProperty("--look-y", "0px");
+  });
+}
 
 function angleFromIndex(index) {
   // Reparte los surcos linealmente dentro del rango de rotación del brazo
@@ -53,12 +91,15 @@ function pointerToAngle(clientX, clientY) {
 tonearm.addEventListener("pointerdown", (e) => {
   isDragging = true;
   tonearm.setPointerCapture(e.pointerId);
+  setCharacterState("held");
+  updateEyeTracking(e.clientX, e.clientY);
 });
 
 tonearm.addEventListener("pointermove", (e) => {
   if (!isDragging) return;
   const deg = pointerToAngle(e.clientX, e.clientY);
   setArmAngle(deg);
+  updateEyeTracking(e.clientX, e.clientY);
 });
 
 tonearm.addEventListener("pointerup", (e) => {
@@ -67,6 +108,11 @@ tonearm.addEventListener("pointerup", (e) => {
   const deg = pointerToAngle(e.clientX, e.clientY);
   const index = nearestGrooveIndex(deg);
   selectGroove(index);
+  // Estado inicial mínimo: al soltar, todo vuelve a reposo.
+  // Cuando integremos la boca/aguja según surco, aquí distinguiremos
+  // "soltar sobre un surco" (queda "reproduciendo") de "soltar fuera".
+  setCharacterState("idle");
+  resetEyeTracking();
 });
 
 // Estado inicial: brazo apoyado en el primer surco
