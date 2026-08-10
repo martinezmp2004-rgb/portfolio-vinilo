@@ -8,23 +8,11 @@
   --bg: #111111;
   --fg: #f2f2f2;
   --accent: #d4a373;
-  --stage-size: min(70vw, 480px);
-  --disc-spin-duration: 3s;
-  --transition-fast: 200ms ease;
-  --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* -------------------- Calibración del personaje --------------------
-     Valores en % relativos a cada contenedor. Son placeholders a ojo:
-     ajustar aquí una vez se vea el resultado real, sin tocar el JS. */
-  --eyes-x: 30%;
-  --eyes-y: 54%;
-  --eyes-w: 46%;
-  --mouth-x: 33%;
-  --mouth-y: 78%;
-  --mouth-w: 28%;
-  --hat-x: 6%;
-  --hat-y: -14%;
-  --hat-w: 88%;
+  /* Proporción real de tocadiscos.svg (900.72 / 754) — se usa para topar
+     el ancho por altura disponible y que nunca se corte. */
+  --turntable-ratio: 1.1946;
+  --turntable-max-w: 900px;
 }
 
 * {
@@ -61,194 +49,29 @@ body {
 main {
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
-  padding: 2rem;
+  padding: 2rem 1rem;
 }
 
-/* -------------------- Escenario: personaje + vinilo -------------------- */
+/* -------------------- Tocadiscos -------------------- */
 
-.turntable-stage {
-  position: relative;
-  width: var(--stage-size);
-  margin: 0 auto;
-}
-
-/* -------------------- Personaje (cabeza, ojos, boca) -------------------- */
-
-.character {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 848 / 923.33; /* proporción real de _CABEZA.svg */
-}
-
-.char-layer,
-.char-eyes,
-.eye {
-  pointer-events: none;
-  user-select: none;
-}
-
-.char-head {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.char-eyes {
-  position: absolute;
-  left: var(--eyes-x);
-  top: var(--eyes-y);
-  width: var(--eyes-w);
-  aspect-ratio: 368.67 / 79.11; /* proporción de _OJOS ABIERTOS.svg / _PÁRPADOS.svg */
-}
-
-.eyes-open-base,
-.eyelids {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.eyelids {
-  opacity: 1;
-  transition: opacity var(--transition-fast);
-}
-
-/* Estado activo: al coger la aguja se abren los párpados */
-.character[data-state="held"] .eyelids {
-  opacity: 0;
-}
-
-.eye {
-  position: absolute;
-  display: block;
-  transition: translate var(--transition-fast);
-  --look-x: 0px;
-  --look-y: 0px;
-}
-
-/* Posiciones calculadas sobre los huecos reales dentro de _OJOS ABIERTOS.svg */
-#eye-left {
-  left: 24%;
-  top: 63%;
-  width: 11.85%;
-  translate: calc(-50% + var(--look-x)) calc(-50% + var(--look-y));
-}
-
-#eye-right {
-  left: 84.5%;
-  top: 47%;
-  width: 13.4%;
-  translate: calc(-50% + var(--look-x)) calc(-50% + var(--look-y));
-}
-
-.char-mouth {
-  position: absolute;
-  left: var(--mouth-x);
-  top: var(--mouth-y);
-  width: var(--mouth-w);
-  display: block;
-}
-
-/* -------------------- Plato / disco (hace de "gorro") -------------------- */
-
+/* El ancho se topa por tres vías a la vez: viewport, tamaño máximo de diseño
+   y altura disponible. Así no se desborda en móvil ni se corta en pantallas
+   anchas y bajas. */
 .turntable {
-  position: absolute;
-  left: var(--hat-x);
-  top: var(--hat-y);
-  width: var(--hat-w);
-  aspect-ratio: 570.26 / 370.08; /* proporción real de _VINILO.svg */
+  width: min(
+    92vw,
+    var(--turntable-max-w),
+    calc(70vh * var(--turntable-ratio))
+  );
 }
 
-.disc {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.disc-artwork {
-  width: 100%;
-  height: 100%;
+.turntable-svg {
   display: block;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* El vinilo solo gira mientras la aguja está levantada (personaje en estado "held") */
-.character[data-state="held"] ~ .turntable .disc-artwork {
-  animation: spin-disc var(--disc-spin-duration) linear infinite;
-}
-
-@keyframes spin-disc {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Surcos: por ahora son zonas invisibles superpuestas al disco.
-   Cuando tengamos el diseño final decidiremos si se dibujan visualmente. */
-.grooves {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.groove {
-  position: absolute;
-  inset: 0;
-}
-
-/* -------------------- Brazo / aguja -------------------- */
-
-.tonearm {
-  position: absolute;
-  top: -10%;
-  right: -15%;
-  width: 8px;
-  height: 40%;
-  background: #888;
-  transform-origin: top center;
-  cursor: grab;
-  touch-action: none;
-}
-
-.tonearm:active {
-  cursor: grabbing;
-}
-
-.needle {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-  width: 4px;
-  height: 12px;
-  background: var(--accent);
-}
-
-/* -------------------- Now playing -------------------- */
-
-.now-playing {
-  min-height: 3rem;
-  text-align: center;
-  font-size: 1rem;
-}
-
-.placeholder-text {
-  opacity: 0.5;
-  font-style: italic;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
 }
 
 .site-footer {
@@ -256,20 +79,4 @@ main {
   text-align: center;
   font-size: 0.8rem;
   opacity: 0.5;
-}
-
-/* -------------------- Accesibilidad -------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .disc,
-  .tonearm,
-  .eye,
-  .eyelids {
-    transition: none;
-  }
-
-  .disc-artwork,
-  .character[data-state="held"] ~ .turntable .disc-artwork {
-    animation: none;
-  }
 }
